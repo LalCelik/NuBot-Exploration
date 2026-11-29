@@ -20,6 +20,7 @@ class Explore(Node):
         self.map_dimensions = () #The unit is in # of cells
         self.sent_goal = False
         self.action_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+        self._future = None
 
         # nav_msgs/OccupancyGrid.msg
         self.create_subscription(OccupancyGrid, 'map', self.map_callback, 10)
@@ -37,8 +38,16 @@ class Explore(Node):
         self.map = msg
         self.map_dimensions = (msg.info.width, msg.info.height)
         if(self.sent_goal is False):
-            self.send_goal()
+            self._future = self.send_goal()
             self.sent_goal = True
+        
+        if (self._future.done()):
+            self._future = self.send_goal()
+
+
+    def goal_response(self, future):
+        if not future.result().accepted:
+            self.send_goal()
 
     def send_goal(self):
         x,y = self.get_rand_pose()
@@ -65,7 +74,6 @@ def main(args=None):
             rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
-
 
 if __name__ == '__main__':
     main(sys.argv)
