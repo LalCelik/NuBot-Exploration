@@ -3,7 +3,9 @@
 
   <include file="$(find-pkg-share nubot)/launch/simulate.launch.xml"/>
 
+  <!-- starts nav2 nodes -->
   <include file="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py">
+    <!-- starts slam toolbox -->
     <arg name="slam" value="True"/>
     <arg name="use_sim_time" value="true"/>
     <arg name="params_file" value="$(find-pkg-share nubot_nav)/config/nav2_params.yaml"/>
