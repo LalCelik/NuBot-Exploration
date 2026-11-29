@@ -1,0 +1,16 @@
+AI Citations (Claude):
+
+[1] Claude Sonnet, ver 5.5. Anthropic. Used On: 11/26/2026 - 11/29/2026.
+    - Received help understanding how future objects and rclpy callbacks work to be able to accurately send goal positions recursively.
+    - Got help with understanding and fixing the units of the random goal positions. I received help fixing some incorrect position calculations.
+    - Asked how to view the map.pgm image and used the given command.
+    - Asked for info about the nav2 packages, including help troubleshooting the xml files (asking the meaning of some errors).
+    - Recieved help generating docstrings, READ.ME, and formatting the citations page.
+
+References:
+
+[2] https://api.nav2.org/actions/humble/navigatetopose.html Accessed on 11/29/2026
+    Used to look up the NavigateToPose action.
+
+[3] https://docs.ros.org/en/noetic/api/nav_msgs/html/msg/OccupancyGrid.html Accessed on 11/29/2026
+    Used to look up the OccupancyGrid message fields.
