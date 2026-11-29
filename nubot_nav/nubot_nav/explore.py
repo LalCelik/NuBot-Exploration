@@ -28,8 +28,8 @@ class Explore(Node):
     def get_rand_pose(self):
         x_origin = self.map.info.origin.position.x 
         y_origin = self.map.info.origin.position.y 
-        col = np.random.randint(self.map_dimensions[0] - x_origin) * self.map.info.resolution 
-        row = np.random.randint(self.map_dimensions[1] - y_origin) * self.map.info.resolution 
+        col = np.random.randint(self.map_dimensions[0]) * self.map.info.resolution 
+        row = np.random.randint(self.map_dimensions[1]) * self.map.info.resolution 
         x = x_origin + col
         y = y_origin + row 
         return (float(x),float(y))
@@ -37,17 +37,22 @@ class Explore(Node):
     def map_callback(self, msg):
         self.map = msg
         self.map_dimensions = (msg.info.width, msg.info.height)
+
         if(self.sent_goal is False):
-            self._future = self.send_goal()
             self.sent_goal = True
-        
-        if (self._future.done()):
             self._future = self.send_goal()
+            
+    def repeat_callback(self, future):
+        result = future.result()
 
-
-    def goal_response(self, future):
-        if not future.result().accepted:
+        if(result.accepted):
+            # When the goal is accepted -> when the result arrives -> add callback
+            result.get_result_async().add_done_callback(self.goal_reached)
+        else:
             self.send_goal()
+
+    def goal_reached(self, future):
+        self.send_goal()
 
     def send_goal(self):
         x,y = self.get_rand_pose()
@@ -60,6 +65,7 @@ class Explore(Node):
 
         self.action_client.wait_for_server()
         future = self.action_client.send_goal_async(goal_msg, feedback_callback=self.feedback_callback)
+        future.add_done_callback(self.repeat_callback)
         return future
 
     def feedback_callback(self, feedback_msg):
