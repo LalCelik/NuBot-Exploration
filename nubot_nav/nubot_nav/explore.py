@@ -17,20 +17,36 @@ class Explore(Node):
         """Initialize the node, action client, and map subscriber."""
         super().__init__('explore')
         self.map = None
-        self.map_dimensions = ()
-
+        self.map_dimensions = () #The unit is in # of cells
+        self.sent_goal = False
         self.action_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
 
         # nav_msgs/OccupancyGrid.msg
         self.create_subscription(OccupancyGrid, 'map', self.map_callback, 10)
 
+    def get_rand_pose(self):
+        x_origin = self.map.info.origin.position.x 
+        y_origin = self.map.info.origin.position.y 
+        col = np.random.randint(self.map_dimensions[0] - x_origin) * self.map.info.resolution 
+        row = np.random.randint(self.map_dimensions[1] - y_origin) * self.map.info.resolution 
+        x = x_origin + col
+        y = y_origin + row 
+        return (float(x),float(y))
+
+    def map_callback(self, msg):
+        self.map = msg
+        self.map_dimensions = (msg.info.width, msg.info.height)
+        if(self.sent_goal is False):
+            self.send_goal()
+            self.sent_goal = True
 
     def send_goal(self):
+        x,y = self.get_rand_pose()
         goal_msg = NavigateToPose.Goal()
         goal_msg.pose.header.frame_id = 'map'
         goal_msg.pose.header.stamp = self.get_clock().now().to_msg()
-        goal_msg.pose.pose.position.x = 0.0
-        goal_msg.pose.pose.position.y = 0.0
+        goal_msg.pose.pose.position.x = x
+        goal_msg.pose.pose.position.y = y
         goal_msg.pose.pose.orientation.w = 1.0
 
         self.action_client.wait_for_server()
