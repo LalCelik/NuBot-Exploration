@@ -13,6 +13,7 @@ Random exploration. The explore node picks a random point in the map, sends it t
 
 Video Autonomous exploration:
 https://github.com/user-attachments/assets/596baa15-ed2b-4f9f-9d8e-d38d3382404c
+(video is in 4x speed)
 
 
 ## Notes:
