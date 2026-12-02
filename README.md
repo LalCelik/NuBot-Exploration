@@ -11,9 +11,8 @@ The nubot_nav package maps a simulated robot's environment with slam_toolbox and
 ## Algorithm
 Random exploration. The explore node picks a random point in the map, sends it to Nav2 as a goal, and when the goal finishes or fails, picks another.
 
-Video 1 Manual exploration:
-
-Video 2 Autonomous exploration:
+Video Autonomous exploration:
+https://github.com/user-attachments/assets/596baa15-ed2b-4f9f-9d8e-d38d3382404c
 
 
 ## Notes:
