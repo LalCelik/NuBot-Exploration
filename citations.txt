@@ -5,7 +5,7 @@ AI Citations (Claude):
     - Got help with understanding and fixing the units of the random goal positions. I received help fixing some incorrect position calculations.
     - Asked how to view the map.pgm image and used the given command.
     - Asked for info about the nav2 packages, including help troubleshooting the xml files (asking the meaning of some errors).
-    - Recieved help generating docstrings, READ.ME, and formatting the citations page.
+    - Recieved help generating docstrings, READ.ME, and formatting the citations page. Converted video into mp4 and compressed.
 
 References:
 
