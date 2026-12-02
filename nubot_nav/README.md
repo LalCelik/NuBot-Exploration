@@ -14,3 +14,12 @@ Random exploration. The explore node picks a random point in the map, sends it t
 Video 1 Manual exploration:
 
 Video 2 Autonomous exploration:
+
+
+## Notes:
+
+Size of nubot body:
+<!-- <box size="2.01142 1 0.568726" /> -->
+Footprint: the robot body is 2.01142 x 1 m and the wheels extend past it
+Nav2 footprint is a rectangle from x = -1.15 to 0.95 and y = -0.85 to 0.85
+Inflation radius is 1.5 m
